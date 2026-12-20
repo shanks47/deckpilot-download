@@ -1,6 +1,6 @@
 // The Freemius checkout for DeckPilot Pro (one-time, 3 PCs).
 const BUY_URL = 'https://checkout.freemius.com/app/49923/plan/88369/licenses/3/';
-const PRICE = '$12';
+const PRICE = '$6.99';
 
 (() => {
   const html = document.documentElement;
