@@ -1,5 +1,5 @@
-// Fill BUY_URL with the Lemon Squeezy checkout link once the product exists.
-const BUY_URL = '';
+// The Freemius checkout for DeckPilot Pro (one-time, 3 PCs).
+const BUY_URL = 'https://checkout.freemius.com/app/49923/plan/88369/licenses/3/';
 const PRICE = '$12';
 
 (() => {
@@ -16,7 +16,7 @@ const PRICE = '$12';
   const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
   const price = document.getElementById('price'); if (price) price.textContent = PRICE;
   const buy = document.getElementById('buy');
-  if (buy && BUY_URL) { buy.href = BUY_URL; buy.classList.add('lemonsqueezy-button'); }
+  if (buy && BUY_URL) buy.href = BUY_URL;
 
   // the latest installer, straight from the GitHub release
   const dl = document.getElementById('dlBtn'), ver = document.getElementById('dlVer');
