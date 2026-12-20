@@ -1,4 +1,4 @@
-/* The live demo: a phone deck you can press, and a PC that answers. Nothing here talks to a real computer. */
+/* The demo: a simulated phone deck and a simulated PC that answers it. Nothing here talks to a real computer. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const I = window.SITE_ICONS;
@@ -49,7 +49,7 @@
         const inp = $('input', k); inp.oninput = () => { k.style.setProperty('--p', inp.value / 100); $('b', k).textContent = inp.value; on && on('vol', k, +inp.value); };
         api.set = v => { inp.value = v; k.style.setProperty('--p', v / 100); $('b', k).textContent = Math.round(v); on && on('vol', k, v); };
       } else {
-        k = document.createElement('button'); k.type = 'button'; k.className = 'k' + (sel ? ' on' : ''); k.style.setProperty('--c', col); k.dataset.ic = ic;
+        k = document.createElement('button'); k.type = 'button'; k.className = 'k' + (sel ? ' on' : ''); k.style.setProperty('--c', col); k.dataset.ic = ic; k._n = two(en, ar);
         k.innerHTML = svg(ic) + `<span class="kt">${two(en, ar)}</span>`;
         k.onclick = () => press(k, fx);
       }
@@ -71,15 +71,19 @@
   }
   setInterval(() => $$('[data-clock]').forEach(e => { e.textContent = clock(); }), 5000);
 
-  // ---------------------------------------------------------------- hero: the PC answers
+  // ---------------------------------------------------------------- the simulated PC answers the simulated phone
   const pc = $('#pc'), host = $('#heroPhone');
   if (pc && host) {
-    const tracks = [['Night Drive', 'قيادة ليلية'], ['Paper Planes', 'طائرات ورقية'], ['Slow Orbit', 'مدار هادئ']]; let tr = 0, osdT, recT, shotT;
+    const tracks = [['Night Drive', 'قيادة ليلية'], ['Paper Planes', 'طائرات ورقية'], ['Slow Orbit', 'مدار هادئ']]; let tr = 0, osdT, recT, shotT, didT;
+    const say = $('#demoSay');
     const win = n => { $$('.win', pc).forEach(w => w.classList.toggle('open', w.dataset.w === n && !w.classList.contains('open'))); };
     const track = () => { $('.track', pc).innerHTML = two(...tracks[tr]); $('.bar', pc).style.animation = 'none'; $('.bar', pc).offsetWidth; $('.bar', pc).style.animation = ''; };
     const music = () => { $('.win[data-w=music]', pc).classList.add('open'); };
+    // what a press did, said on the PC in the button's own words
+    const did = k => { const e = $('.did', pc); e.innerHTML = svg(k.dataset.ic) + `<span>${k._n}</span>`; pc.classList.remove('osd-on', 'shot'); pc.classList.add('did-on'); say.textContent = k.innerText; clearTimeout(didT); didT = setTimeout(() => pc.classList.remove('did-on'), 1500); };
     track();
     const fx = (f, k, v) => {
+      $$('.call', host).forEach(x => x.classList.remove('call'));
       if (f !== 'lock') pc.classList.remove('locked');
       if (f === 'play') { music(); pc.classList.toggle('playing'); }
       else if (f === 'next' || f === 'prev') { tr = (tr + (f === 'next' ? 1 : tracks.length - 1)) % tracks.length; music(); pc.classList.add('playing'); track(); }
@@ -88,80 +92,48 @@
       else if (f === 'web' || f === 'code' || f === 'files') win(f);
       else if (f === 'desk') $$('.win', pc).forEach(w => w.classList.remove('open'));
       else if (f === 'night') pc.classList.toggle('night');
-      else if (f === 'shot') { pc.classList.remove('shot'); pc.offsetWidth; pc.classList.add('shot'); clearTimeout(shotT); shotT = setTimeout(() => pc.classList.remove('shot'), 2600); }
+      else if (f === 'shot') { pc.classList.remove('shot', 'did-on'); pc.offsetWidth; pc.classList.add('shot'); clearTimeout(shotT); shotT = setTimeout(() => pc.classList.remove('shot'), 2600); }
       else if (f === 'rec') { const r = k.classList.contains('rec'); pc.classList.toggle('recording', r); clearInterval(recT); let s = 0; const e = $('.rec-t', pc); e.textContent = '00:00'; if (r) recT = setInterval(() => { e.textContent = mmss(++s); }, 1000); }
-      else if (f === 'vol') { const o = $('.osd', pc); o.style.setProperty('--p', v / 100); $('b', o).textContent = Math.round(v); pc.classList.add('osd-on'); clearTimeout(osdT); osdT = setTimeout(() => pc.classList.remove('osd-on'), 1500); }
+      else if (f === 'vol') { const o = $('.osd', pc); o.style.setProperty('--p', v / 100); $('b', o).textContent = Math.round(v); pc.classList.remove('did-on'); pc.classList.add('osd-on'); clearTimeout(osdT); osdT = setTimeout(() => pc.classList.remove('osd-on'), 1500); }
+      else did(k);
     };
-    const P = phone(host, 'home', fx);
-
-    // a short self-playing tour until the visitor takes over
-    const tour = [['next'], ['vol', 82], ['code'], ['night'], ['vol', 20], ['files'], ['rec'], ['web'], ['shot'], ['rec'], ['night']];
-    let n = 0, timer, seen = true, mine = false;
-    const glide = to => { const inp = $('input', P.el), from = +inp.value, t0 = performance.now(); (function f(t) { if (mine) return; const q = Math.min(1, (t - t0) / 700), z = 1 - (1 - q) ** 3; P.set(Math.round(from + (to - from) * z)); if (q < 1) requestAnimationFrame(f); })(t0); };
-    const step = () => { if (seen && !document.hidden) { const [f, v] = tour[n++ % tour.length]; f === 'vol' ? glide(v) : P.press(f); } };
-    const stop = () => { mine = true; clearInterval(timer); document.body.classList.add('mine'); };
-    if (!calm.matches) timer = setInterval(step, 1900); 
-    P.el.addEventListener('pointerdown', stop, { once: true }); P.el.addEventListener('keydown', stop, { once: true });
-    const st = $('#tourStop'); if (st) st.onclick = stop;
-    new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(host);
-  }
-
-  // ---------------------------------------------------------------- one deck per job
-  const useHost = $('#usePhone'), tabs = $$('#useTabs button');
-  if (useHost) {
-    const show = (k, focus) => {
-      tabs.forEach(t => { const on = t.dataset.k === k; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
-      $$('.use-text').forEach(x => { x.hidden = x.dataset.k !== k; });
-      phone(useHost, k); useHost.classList.remove('in'); useHost.offsetWidth; useHost.classList.add('in');
+    const tabs = $$('#useTabs button'), looks = $$('#looks button'), fin = $$('#finish button'), rnd = $('#round');
+    const mark = (all, b) => all.forEach(x => x.setAttribute('aria-pressed', x === b));
+    let P, finish = 'glass';
+    const corner = () => { P.grid.style.setProperty('--r', `calc(${rnd.value / 10}cqw * var(--rk, 1))`); rnd.style.setProperty('--p', rnd.value / rnd.max); };
+    const show = k => {
+      clearInterval(recT); clearTimeout(didT); pc.className = 'pc'; P = phone(host, k, fx); P.el.classList.add('in');
+      mark(tabs, tabs.find(t => t.dataset.k === k)); mark(looks, looks.find(b => b.dataset.bg === DECKS[k].bg)); P.grid.dataset.finish = finish; corner();
     };
-    tabs.forEach((t, i) => {
-      t.onclick = () => show(t.dataset.k);
-      t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const s = document.dir === 'rtl' ? -d : d; show(tabs[(i + s + tabs.length) % tabs.length].dataset.k, true); };
-    });
-    show('stream');
+    tabs.forEach(t => { t.onclick = () => show(t.dataset.k); });
+    looks.forEach(b => { b.onclick = () => { mark(looks, b); P.scr.style.backgroundImage = `url(/img/bg/${b.dataset.bg}.webp)`; }; });
+    fin.forEach(b => { b.onclick = () => { mark(fin, b); P.grid.dataset.finish = finish = b.dataset.f; }; });
+    rnd.oninput = corner;
+    show('home'); P.by.code.classList.add('call');   // one button glows until the first press
   }
 
-  // ---------------------------------------------------------------- touchpad
-  const pad = $('#pad'), scr = $('#padScreen'), cur = $('#cursor');
-  if (pad) {
-    let x = .5, y = .5, last = null, moved = 0, typed = 0;
-    const put = () => { cur.style.left = x * 100 + '%'; cur.style.top = y * 100 + '%'; };
-    const over = () => { const c = cur.getBoundingClientRect(); return $$('.tile', scr).find(t => { const r = t.getBoundingClientRect(); return c.left >= r.left && c.left <= r.right && c.top >= r.top && c.top <= r.bottom; }); };
-    const hover = () => { const o = over(); $$('.tile', scr).forEach(t => t.classList.toggle('hov', t === o)); };
-    const click = () => { const o = over(); cur.classList.remove('click'); cur.offsetWidth; cur.classList.add('click'); if (o) o.classList.toggle('sel'); };
-    pad.onpointerdown = e => { last = [e.clientX, e.clientY]; moved = 0; pad.setPointerCapture(e.pointerId); pad.classList.add('touch'); };
-    pad.onpointermove = e => {
-      const r = pad.getBoundingClientRect(); pad.style.setProperty('--x', e.clientX - r.left + 'px'); pad.style.setProperty('--y', e.clientY - r.top + 'px');
-      if (!last) return; const dx = e.clientX - last[0], dy = e.clientY - last[1], s = scr.getBoundingClientRect(); last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
-      x = Math.max(.01, Math.min(.97, x + dx * 1.5 / s.width)); y = Math.max(.02, Math.min(.95, y + dy * 1.5 / s.height)); put(); hover();
-    };
-    pad.onpointerup = () => { if (last && moved < 6) click(); last = null; pad.classList.remove('touch'); }; pad.onpointercancel = () => { last = null; pad.classList.remove('touch'); };
-    pad.onkeydown = e => { const d = { ArrowLeft: [-.04, 0], ArrowRight: [.04, 0], ArrowUp: [0, -.06], ArrowDown: [0, .06] }[e.key]; if (d) { e.preventDefault(); x = Math.max(.01, Math.min(.97, x + d[0])); y = Math.max(.02, Math.min(.95, y + d[1])); put(); hover(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); click(); } };
-    put();
+  // ---------------------------------------------------------------- showcase: the capture follows the text
+  const scenes = $$('.scene'), layers = $$('.layer'), glows = $$('.glow i');
+  if (scenes.length) {
+    const to = n => [scenes, layers, glows].forEach(a => a.forEach((e, i) => e.classList.toggle('on', i === n)));
+    to(0);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) to(+e.target.dataset.scene); }), { rootMargin: '-49% 0px -49% 0px' });
+    scenes.forEach(s => io.observe(s));
   }
 
-  // ---------------------------------------------------------------- looks
-  const lookHost = $('#lookPhone');
-  if (lookHost) {
-    const L = phone(lookHost, 'couch');
-    $$('#looks button').forEach(b => { b.onclick = () => { $$('#looks button').forEach(x => x.setAttribute('aria-pressed', x === b)); L.scr.style.backgroundImage = `url(/img/bg/${b.dataset.bg}.webp)`; }; });
-    $$('#finish button').forEach(b => { b.onclick = () => { $$('#finish button').forEach(x => x.setAttribute('aria-pressed', x === b)); L.grid.dataset.finish = b.dataset.f; }; });
-    const r = $('#round'); r.oninput = () => { L.grid.style.setProperty('--r', r.value / 10 + 'cqw'); r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min)); }; r.oninput();
-  }
-
-  // ---------------------------------------------------------------- rows of buttons
-  const ROWS = [
-    [['volume', 'App volume', 'صوت كل برنامج', '#2563eb'], ['record', 'Record in OBS', 'تسجيل في OBS', '#be123c'], ['scene', 'Switch scene', 'تبديل المشهد', '#4338ca'], ['keyboard', 'Any shortcut', 'أي اختصار', '#0e7490'], ['globe', 'Open a site', 'فتح موقع', '#0369a1'], ['cpu', 'CPU 12%', 'المعالج 12%', '#334155'], ['mic_off', 'Mute the mic', 'كتم المايك', '#be123c'], ['folder', 'Open a folder', 'فتح مجلد', '#0f766e'], ['touchpad', 'Touchpad', 'ماوس باد', '#6d28d9']],
-    [['bolt', 'Run a macro', 'تشغيل ماكرو', '#b45309'], ['file', 'Type ready text', 'كتابة نص جاهز', '#0f766e'], ['terminal', 'Run a script', 'تشغيل سكربت', '#334155'], ['sleep', 'Sleep the PC', 'سكون الحاسوب', '#4338ca'], ['clock2', 'Every day at 9:00', 'كل يوم 9:00', '#0369a1'], ['link', 'Send a webhook', 'إرسال Webhook', '#7c3aed'], ['screenshot', 'Screenshot', 'لقطة شاشة', '#b45309'], ['memory', 'RAM 41%', 'الذاكرة 41%', '#334155'], ['live', 'Go live', 'بدء البث', '#be123c']],
-  ];
-  $$('.row').forEach((r, i) => {
-    const one = ROWS[i].map(([ic, en, ar, c]) => `<li style="--c:${c}">${svg(ic)}${two(en, ar)}</li>`).join('');
-    r.innerHTML = `<ul>${one}</ul><ul aria-hidden="true">${one}</ul>`;
-  });
-
-  // sections ease in once; without JS or with reduced motion they are simply there
+  // ---------------------------------------------------------------- motion: one easing in, a little drift while scrolling
   if (!calm.matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     $$('.rise').forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('wait'); io.observe(e); } });
+
+    const near = new Set(), small = matchMedia('(max-width: 700px)'); let due = 0;
+    const vis = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); ask(); }, { rootMargin: '120px' });
+    const draw = () => {
+      due = 0; const k = small.matches ? 0 : 1;
+      const at = [...near].map(e => { const r = e.parentElement.getBoundingClientRect(); return [e, (r.top + r.height / 2 - innerHeight / 2) / innerHeight]; });   // read first, then write
+      at.forEach(([e, p]) => { e.style.translate = k ? `0 ${(Math.max(-1, Math.min(1, p)) * e.dataset.drift).toFixed(1)}px` : ''; });
+    };
+    const ask = () => { due = due || requestAnimationFrame(draw); };
+    $$('[data-drift]').forEach(e => vis.observe(e)); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
   }
 })();
