@@ -4,28 +4,27 @@ const PRICE = '$6.99';
 
 (() => {
   const html = document.documentElement;
-  const setLang = l => {
-    html.lang = l; html.dir = l === 'ar' ? 'rtl' : 'ltr';
-    localStorage.dp_site_lang = l;
-  };
-  const saved = localStorage.dp_site_lang;
-  setLang(saved || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'));
+  const read = () => { try { return localStorage.dp_site_lang; } catch (e) { return null; } };
+  const setLang = l => { html.lang = l; html.dir = l === 'ar' ? 'rtl' : 'ltr'; try { localStorage.dp_site_lang = l; } catch (e) { } };
+  setLang(read() || ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en'));
   const btn = document.getElementById('lang');
   if (btn) btn.onclick = () => setLang(html.lang === 'ar' ? 'en' : 'ar');
 
   const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
   const price = document.getElementById('price'); if (price) price.textContent = PRICE;
-  const buy = document.getElementById('buy');
-  if (buy && BUY_URL) buy.href = BUY_URL;
+  const buy = document.getElementById('buy'); if (buy) buy.href = BUY_URL;
+
+  const nav = document.querySelector('.nav');
+  const stuck = () => nav.classList.toggle('stuck', scrollY > 10); addEventListener('scroll', stuck, { passive: true }); stuck();
 
   // the latest installer, straight from the GitHub release
-  const dl = document.getElementById('dlBtn'), ver = document.getElementById('dlVer');
-  if (dl) fetch('https://api.github.com/repos/shanks47/deckpilot-download/releases/latest')
+  const dl = document.querySelectorAll('[data-dl]'), ver = document.getElementById('dlVer');
+  if (dl.length) fetch('https://api.github.com/repos/shanks47/deckpilot-download/releases/latest')
     .then(r => r.ok ? r.json() : null)
     .then(r => {
       const exe = r && (r.assets || []).find(a => /\.exe$/i.test(a.name));
       if (!exe) return;
-      dl.href = exe.browser_download_url;
-      if (ver) ver.textContent = `${r.tag_name} • ${(exe.size / 1048576).toFixed(0)} MB`;
+      dl.forEach(a => { a.href = exe.browser_download_url; });
+      if (ver) { const b = document.createElement('bdi'); b.textContent = `${r.tag_name.replace(/^v/, '')} · ${(exe.size / 1048576).toFixed(0)} MB`; ver.append(' · ', b); }
     }).catch(() => { });
 })();

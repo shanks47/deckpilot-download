@@ -3,203 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeckPilot: turn your phone into a control deck for your PC</title>
-<meta name="description" content="DeckPilot turns your phone into a Stream Deck-style control panel for your Windows PC: buttons, touchpad, keyboard, media, volume and direct OBS Studio control over Wi-Fi.">
-<meta property="og:title" content="DeckPilot: your phone, your PC's control deck">
-<meta property="og:description" content="Buttons, touchpad, keyboard and live OBS control from your phone, over Wi-Fi. Free to download.">
-<meta property="og:image" content="/img/phone-land.webp">
-<meta name="theme-color" content="#0b0d14">
+<title>DeckPilot: turn your phone into a control deck for your Windows PC</title>
+<meta name="description" content="DeckPilot turns the phone you already own into a control deck for Windows: buttons, sliders, touchpad, keyboard and direct OBS Studio control over Wi-Fi. Free, with a one-time Pro upgrade.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DeckPilot: your whole PC, under your thumb">
+<meta property="og:description" content="Buttons, sliders, touchpad, keyboard and OBS Studio control from the phone you already own. Free for Windows.">
+<meta property="og:image" content="https://deckpilot-app.netlify.app/img/og.jpg">
+<meta property="og:url" content="https://deckpilot-app.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070810">
+<link rel="canonical" href="https://deckpilot-app.netlify.app/">
 <link rel="icon" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=160">
+<script>/* the language is set before anything is drawn */
+(function(){var l=null;try{l=localStorage.dp_site_lang}catch(e){}l=l||((navigator.language||'').toLowerCase().indexOf('ar')===0?'ar':'en');var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr'})()</script>
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top"><img src="/img/icon-192.png" alt="" width="34" height="34"><span>DeckPilot</span></a>
-    <nav class="links">
-      <a href="#features"><span class="en">Features</span><span class="ar">المزايا</span></a>
-      <a href="#obs">OBS</a>
-      <a href="#pricing"><span class="en">Pricing</span><span class="ar">الأسعار</span></a>
-      <a href="#faq"><span class="en">FAQ</span><span class="ar">الأسئلة</span></a>
-    </nav>
-    <button class="lang" id="lang" type="button" aria-label="Language"><span class="en">العربية</span><span class="ar">English</span></button>
-    <a class="btn small" href="#download"><span class="en">Download</span><span class="ar">تحميل</span></a>
-  </div>
-</header>
+<a class="skip" href="#top"><span class="en">Skip to content</span><span class="ar">انتقل إلى المحتوى</span></a>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34"><span>DeckPilot</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#uses"><span class="en">What it does</span><span class="ar">ماذا يفعل</span></a><a href="#editor"><span class="en">Editor</span><span class="ar">المحرر</span></a><a href="#pricing"><span class="en">Pricing</span><span class="ar">السعر</span></a><a href="#faq"><span class="en">Questions</span><span class="ar">أسئلة</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button"><span class="en">العربية</span><span class="ar">English</span></button>
+  <a class="btn small" data-dl href="https://github.com/shanks47/deckpilot-download/releases/latest"><span class="en">Download</span><span class="ar">تحميل</span></a>
+</div></header>
 
 <main id="top">
-
-<section class="hero">
-  <div class="glow g1"></div><div class="glow g2"></div>
-  <div class="wrap hero-in">
-    <div class="hero-text">
-      <div class="pill"><span class="dot"></span><span class="en">New: direct OBS Studio control</span><span class="ar">جديد: تحكم مباشر في OBS Studio</span></div>
-      <h1>
-        <span class="en">Your phone is now<br><em>your PC's control deck</em></span>
-        <span class="ar">حوّل هاتفك إلى<br><em>لوحة تحكم لحاسوبك</em></span>
-      </h1>
-      <p class="lead">
-        <span class="en">Buttons for anything on your Windows PC: apps, shortcuts, media, volume, OBS scenes and recording. Plus a real touchpad and keyboard. No extra hardware, just your phone and Wi-Fi.</span>
-        <span class="ar">أزرار لكل شيء في حاسوبك: البرامج، الاختصارات، الوسائط، الصوت، ومشاهد OBS والتسجيل. ومعها ماوس باد وكيبورد حقيقيان. بدون أي جهاز إضافي، فقط هاتفك والواي فاي.</span>
-      </p>
-      <div class="cta">
-        <a class="btn" href="#download"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21v-8.4h-9.6v7.1ZM11.4 4.3v7.2H21V3l-9.6 1.3Z"/></svg><span class="en">Download free for Windows</span><span class="ar">حمّل مجاناً لـ Windows</span></a>
-        <a class="btn ghost" href="#pricing"><span class="en">Get Pro</span><span class="ar">احصل على Pro</span></a>
-      </div>
-      <ul class="trust">
-        <li><span class="en">Windows 10 & 11</span><span class="ar">Windows 10 و 11</span></li>
-        <li><span class="en">Android & iPhone, no app to install</span><span class="ar">أندرويد وآيفون، بدون تثبيت تطبيق</span></li>
-        <li><span class="en">Works on your local Wi-Fi</span><span class="ar">يعمل على شبكة الواي فاي المنزلية</span></li>
-      </ul>
-    </div>
-    <div class="hero-shot">
-      <div class="phone"><img src="/img/phone-land.webp" alt="DeckPilot on a phone" width="1400" height="647"></div>
-    </div>
+<section class="hero"><div class="wrap">
+  <h1><span class="en">Your whole PC,<br>under your thumb.</span><span class="ar">حاسوبك كله،<br>تحت إبهامك.</span></h1>
+  <p class="sub"><span class="en">DeckPilot turns the phone you already own into a control deck for Windows.</span><span class="ar">DeckPilot يحوّل الهاتف الذي تملكه إلى لوحة تحكم لحاسوبك بنظام Windows.</span></p>
+  <div class="cta">
+    <a class="btn" data-dl href="https://github.com/shanks47/deckpilot-download/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21v-8.4h-9.6v7.1ZM11.4 4.3v7.2H21V3l-9.6 1.3Z"/></svg><span class="en">Download free</span><span class="ar">حمّل مجاناً</span></a>
+    <a class="btn ghost" href="#pricing"><span class="en">Pro, $6.99 once</span><span class="ar">Pro بـ 6.99$ مرة واحدة</span></a>
   </div>
-</section>
+  <div class="stage">
+    <div class="pc playing" id="pc" aria-hidden="true"><div class="pc-in">
+      <div class="win open" data-w="web"><header><span data-i="globe"></span><span class="url">news.example</span></header><div class="pg"><i></i><i style="width:70%"></i><i></i><i style="width:84%"></i><i style="width:56%"></i></div></div>
+      <div class="win" data-w="code"><header><span data-i="code"></span>hello.py</header><div class="cd"><b>def</b> greet(name):
+    <b>return</b> <em>f"Hello, {name}"</em>
 
-<section class="steps wrap">
-  <div class="step"><b>1</b><h3><span class="en">Install on your PC</span><span class="ar">ثبّته على حاسوبك</span></h3><p><span class="en">A small Windows app that runs in the tray.</span><span class="ar">برنامج صغير يعمل بجانب الساعة في شريط المهام.</span></p></div>
-  <div class="step"><b>2</b><h3><span class="en">Scan the QR code</span><span class="ar">امسح رمز QR</span></h3><p><span class="en">Open it on your phone's browser and add it to the home screen.</span><span class="ar">يفتح في متصفح الهاتف، وتضيفه للشاشة الرئيسية كتطبيق.</span></p></div>
-  <div class="step"><b>3</b><h3><span class="en">Design your buttons</span><span class="ar">صمّم أزرارك</span></h3><p><span class="en">Drag and drop in the editor, see it live on your phone.</span><span class="ar">بالسحب والإفلات في المحرر، وتراها مباشرة على هاتفك.</span></p></div>
-</section>
-
-<section class="section" id="features">
-  <div class="wrap">
-    <h2><span class="en">Everything at your fingertips</span><span class="ar">كل شيء تحت إصبعك</span></h2>
-    <p class="sub"><span class="en">One tap does what used to take five clicks.</span><span class="ar">ضغطة واحدة بدل خمس نقرات.</span></p>
-    <div class="grid">
-      <div class="card"><i>🚀</i><h3><span class="en">Launch anything</span><span class="ar">افتح أي شيء</span></h3><p><span class="en">Apps, websites, folders and files, with their real icons.</span><span class="ar">برامج ومواقع ومجلدات وملفات، بأيقوناتها الحقيقية.</span></p></div>
-      <div class="card"><i>⌨️</i><h3><span class="en">Shortcuts & macros</span><span class="ar">اختصارات وماكرو</span></h3><p><span class="en">Key combos, typed text and multi-step actions with delays.</span><span class="ar">اختصارات لوحة المفاتيح، نصوص جاهزة، وسلسلة أوامر بتوقيت.</span></p></div>
-      <div class="card"><i>🖱️</i><h3><span class="en">Touchpad & keyboard</span><span class="ar">ماوس باد وكيبورد</span></h3><p><span class="en">Move, click, drag and scroll; type from the phone, in any language.</span><span class="ar">تحريك ونقر وسحب وتمرير، وكتابة من الهاتف بأي لغة.</span></p></div>
-      <div class="card"><i>🔊</i><h3><span class="en">Volume & media</span><span class="ar">الصوت والوسائط</span></h3><p><span class="en">Sliders for master and per-app volume, play/pause, mic mute.</span><span class="ar">أشرطة للصوت العام وصوت كل برنامج، تشغيل وإيقاف، وكتم المايك.</span></p></div>
-      <div class="card"><i>🎬</i><h3><span class="en">OBS Studio</span><span class="ar">OBS Studio</span></h3><p><span class="en">Record, stream, switch scenes and mute, with live status on the buttons.</span><span class="ar">تسجيل، بث، مشاهد وكتم، مع حالة حية على الأزرار.</span></p></div>
-      <div class="card"><i>📊</i><h3><span class="en">Live info</span><span class="ar">معلومات حية</span></h3><p><span class="en">Clock, CPU, RAM and your own counters right on the buttons.</span><span class="ar">الساعة، المعالج، الذاكرة، وعدّاداتك الخاصة على الأزرار.</span></p></div>
-      <div class="card"><i>🎨</i><h3><span class="en">Make it yours</span><span class="ar">بشكلك أنت</span></h3><p><span class="en">Glass buttons, backgrounds, colors, icons and auto-dimming.</span><span class="ar">أزرار زجاجية، خلفيات، ألوان، أيقونات، وتعتيم تلقائي.</span></p></div>
-      <div class="card"><i>⚡</i><h3><span class="en">Automation</span><span class="ar">أتمتة</span></h3><p><span class="en">Conditions, variables, web requests and events that run by themselves.</span><span class="ar">شروط، متغيرات، طلبات ويب، وأحداث تعمل وحدها.</span></p></div>
-    </div>
+<b>for</b> who <b>in</b> [<em>"phone"</em>, <em>"PC"</em>]:
+    print(greet(who))</div></div>
+      <div class="win" data-w="files"><header><span data-i="folder"></span><span class="en">Projects</span><span class="ar">المشاريع</span></header><div class="fl"><i data-i="folder"></i><i data-i="folder"></i><i data-i="folder"></i><i data-i="folder"></i><i data-i="folder"></i><i data-i="file"></i><i data-i="file"></i><i data-i="file"></i></div></div>
+      <div class="win open" data-w="music"><div class="mu"><div class="art"></div><div><div class="track"></div><div class="prog"><span class="bar"></span></div></div></div></div>
+      <div class="rec-b"><span class="rec-t">00:00</span></div>
+      <div class="osd"><span data-i="volume"></span><i></i><b>20</b></div>
+      <div class="saved"><i></i><span class="en">Screenshot saved</span><span class="ar">حُفظت اللقطة</span></div>
+      <div class="task"><i style="--c:#4f46e5" data-i="grid"></i><i style="--c:#b45309" data-i="folder"></i><i style="--c:#0369a1" data-i="globe"></i><i style="--c:#1d4ed8" data-i="code"></i><i style="--c:#7c3aed" data-i="music"></i><div class="tray"><span class="m-on" data-i="mic"></span><span class="m-off" data-i="mic_off"></span><span data-i="wifi"></span><span data-clock></span></div></div>
+      <div class="lockscr"><span data-i="lock"></span><span data-clock></span></div><div class="flash"></div>
+    </div></div>
+    <div class="phone-in" id="heroPhone" role="group" aria-label="Demo deck"></div>
   </div>
+  <p class="hint"><span class="en">Press any button. The PC answers.</span><span class="ar">اضغط أي زر، والحاسوب يستجيب.</span><button type="button" id="tourStop"><span class="en">Stop the demo</span><span class="ar">أوقف العرض</span></button></p>
+</div></section>
+
+<section class="section"><div class="wrap head rise"><h2><span class="en">If you can click it, you can tap it</span><span class="ar">كل ما تنقره، يمكنك لمسه</span></h2><p class="sub"><span class="en">Buttons, sliders and live readings. Put them anywhere, in any colour.</span><span class="ar">أزرار وأشرطة ومعلومات حية. ضعها في أي مكان وبأي لون.</span></p></div>
+  <div class="rows"><div class="row"></div><div class="row"></div></div>
 </section>
 
-<section class="section split" id="obs">
-  <div class="wrap split-in">
-    <div>
-      <div class="tag">OBS Studio</div>
-      <h2><span class="en">A stream deck for OBS, built in</span><span class="ar">لوحة بث لـ OBS، مدمجة</span></h2>
-      <p class="sub left"><span class="en">Connects straight to OBS 28+ over its WebSocket. One click builds a full OBS page from your own scenes.</span><span class="ar">يتصل مباشرة بـ OBS 28 وما بعده عبر WebSocket. ضغطة واحدة تبني صفحة OBS كاملة من مشاهدك.</span></p>
-      <ul class="ticks">
-        <li><span class="en">Record button turns red with a running timer</span><span class="ar">زر التسجيل يصير أحمر مع عدّاد الوقت</span></li>
-        <li><span class="en">Current scene lights up</span><span class="ar">المشهد الحالي يُضاء</span></li>
-        <li><span class="en">Mic & desktop audio mute, replay buffer, virtual camera</span><span class="ar">كتم المايك وصوت الحاسوب، الإعادة الفورية، الكاميرا الافتراضية</span></li>
-        <li><span class="en">Show or hide any source</span><span class="ar">إظهار وإخفاء أي مصدر</span></li>
-      </ul>
-    </div>
-    <div class="shot"><img src="/img/phone-obs.webp" alt="OBS page on DeckPilot" loading="lazy" width="1400" height="647"></div>
+<section class="section" id="uses"><div class="wrap">
+  <div class="head rise"><h2><span class="en">One phone. A deck for every job.</span><span class="ar">هاتف واحد، ولوحة لكل عمل</span></h2></div>
+  <div class="tabs" id="useTabs" role="tablist"><button type="button" role="tab" id="t-stream" aria-controls="u-stream" aria-selected="true" data-k="stream"><span class="en">Streaming</span><span class="ar">البث</span></button><button type="button" role="tab" id="t-edit" aria-controls="u-edit" aria-selected="false" data-k="edit"><span class="en">Editing</span><span class="ar">المونتاج</span></button><button type="button" role="tab" id="t-work" aria-controls="u-work" aria-selected="false" data-k="work"><span class="en">Work</span><span class="ar">العمل</span></button><button type="button" role="tab" id="t-couch" aria-controls="u-couch" aria-selected="false" data-k="couch"><span class="en">Couch</span><span class="ar">الأريكة</span></button></div>
+  <div class="use rise"><div><div class="use-text" role="tabpanel" id="u-stream" aria-labelledby="t-stream" data-k="stream"><h3><span class="en">OBS Studio, on your phone</span><span class="ar">OBS Studio على هاتفك</span></h3><p><span class="en">Connects straight to OBS 28 and later. One click turns your own scenes into a ready page.</span><span class="ar">يتصل مباشرة بـ OBS 28 وما بعده. ضغطة واحدة تحوّل مشاهدك إلى صفحة جاهزة.</span></p><ul class="ticks"><li><span data-i="check" class="tk"></span><div><span class="en">Record and stream with a running timer</span><span class="ar">تسجيل وبث مع عدّاد وقت</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">The live scene lights up</span><span class="ar">المشهد المعروض يُضاء</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Replay buffer, virtual camera, sources</span><span class="ar">الإعادة الفورية والكاميرا الافتراضية والمصادر</span></div></li></ul></div><div class="use-text" role="tabpanel" id="u-edit" aria-labelledby="t-edit" data-k="edit" hidden><h3><span class="en">Shortcuts you stop memorising</span><span class="ar">اختصارات لا تحتاج حفظها</span></h3><p><span class="en">Put every key combination on a button with a name. Chain several into one press.</span><span class="ar">ضع كل اختصار على زر باسمه، واجمع عدة خطوات في ضغطة واحدة.</span></p><ul class="ticks"><li><span data-i="check" class="tk"></span><div><span class="en">Any key combination, in any program</span><span class="ar">أي اختصار في أي برنامج</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Macros with waits and repeats</span><span class="ar">ماكرو فيه انتظار وتكرار</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Hold a button to repeat it</span><span class="ar">ابقَ ضاغطاً ليتكرر الأمر</span></div></li></ul></div><div class="use-text" role="tabpanel" id="u-work" aria-labelledby="t-work" data-k="work" hidden><h3><span class="en">Your working day, one page</span><span class="ar">يوم عملك في صفحة واحدة</span></h3><p><span class="en">Open the project, mute yourself, paste the reply you always write.</span><span class="ar">افتح المشروع، اكتم المايك، والصق الرد الذي تكتبه كل يوم.</span></p><ul class="ticks"><li><span data-i="check" class="tk"></span><div><span class="en">Programs, folders, files and sites</span><span class="ar">برامج ومجلدات وملفات ومواقع</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Ready text typed for you</span><span class="ar">نصوص جاهزة تُكتب عنك</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Events that run on time, by themselves</span><span class="ar">أحداث تعمل وحدها في وقتها</span></div></li></ul></div><div class="use-text" role="tabpanel" id="u-couch" aria-labelledby="t-couch" data-k="couch" hidden><h3><span class="en">The PC is over there. You are not.</span><span class="ar">الحاسوب هناك، وأنت مرتاح هنا</span></h3><p><span class="en">Films, music and games from across the room, with a volume slider for each program.</span><span class="ar">أفلام وموسيقى وألعاب من آخر الغرفة، مع شريط صوت لكل برنامج.</span></p><ul class="ticks"><li><span data-i="check" class="tk"></span><div><span class="en">Play, skip and volume</span><span class="ar">تشغيل وتخطٍّ وصوت</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Touchpad and keyboard a tap away</span><span class="ar">الماوس باد والكيبورد على بعد لمسة</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Sleep or lock when you are done</span><span class="ar">سكون أو قفل عند الانتهاء</span></div></li></ul></div></div><div id="usePhone"></div></div>
+</div></section>
+
+<section class="section" id="remote"><div class="wrap">
+  <div class="head rise"><h2><span class="en">A touchpad, when you need one</span><span class="ar">ماوس باد، متى احتجته</span></h2><p class="sub"><span class="en">Drag on the pad and watch the pointer. Tap to click.</span><span class="ar">اسحب على اللوحة وراقب المؤشر. المس للنقر.</span></p></div>
+  <div class="remote rise">
+    <div class="pad-screen" id="padScreen" aria-hidden="true"><div class="tile" data-i="music"></div><div class="tile" data-i="image"></div><div class="tile" data-i="video"></div><div class="tile" data-i="folder"></div><div class="tile" data-i="mail"></div><div class="tile" data-i="gamepad"></div>
+      <div id="cursor"><svg viewBox="0 0 24 24"><path d="M4 2.5v16.2l4.4-4.1 2.7 6.4 3-1.3-2.7-6.2h6.1z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div>
+    <button type="button" class="pad" id="pad"><span data-i="touchpad"></span><span class="en">Drag here</span><span class="ar">اسحب هنا</span></button>
   </div>
-</section>
-
-<section class="section split rev">
-  <div class="wrap split-in">
-    <div>
-      <div class="tag"><span class="en">Remote input</span><span class="ar">تحكم عن بعد</span></div>
-      <h2><span class="en">Your couch, your touchpad</span><span class="ar">من الكنبة، بلمسة</span></h2>
-      <p class="sub left"><span class="en">A smooth touchpad with tap to click, drag, two-finger scroll and right click, plus a keyboard with Ctrl, Alt, Win and arrows. Choose your own touchpad background.</span><span class="ar">ماوس باد سلس: لمسة للنقر، سحب، تمرير بإصبعين ونقرة يمين، وكيبورد فيه Ctrl وAlt وWin والأسهم. واختر خلفية الماوس باد بنفسك.</span></p>
-    </div>
-    <div class="shot"><img src="/img/phone-pad.webp" alt="Touchpad on DeckPilot" loading="lazy" width="1400" height="647"></div>
+  <div class="facts">
+    <div><h3><span class="en">Two fingers scroll</span><span class="ar">إصبعان للتمرير</span></h3><p><span class="en">Tap to click, two-finger tap for right click, double tap and hold to drag.</span><span class="ar">لمسة للنقر، ولمسة بإصبعين للنقر الأيمن، ولمستان مع الضغط للسحب.</span></p></div>
+    <div><h3><span class="en">A full keyboard</span><span class="ar">كيبورد كامل</span></h3><p><span class="en">Type in any language, with Ctrl, Alt, Win and the arrows.</span><span class="ar">اكتب بأي لغة، ومعه Ctrl وAlt وWin والأسهم.</span></p></div>
+    <div><h3><span class="en">Your own background</span><span class="ar">خلفيتك أنت</span></h3><p><span class="en">Give the pad a picture and dim it until it feels right.</span><span class="ar">ضع صورة للماوس باد وعتّمها حتى تريح عينك.</span></p></div>
   </div>
+</div></section>
+
+<section class="section" id="editor">
+  <div class="wrap head rise"><h2><span class="en">Build it like you would draw it</span><span class="ar">صمّمها كما ترسمها</span></h2><p class="sub"><span class="en">Drag buttons into place, stretch them from the corner, and see every change on your phone at once. Undo is always there.</span><span class="ar">اسحب الأزرار إلى مكانها، ومدّها من الزاوية، وشاهد كل تغيير على هاتفك فوراً. والتراجع دائماً موجود.</span></p></div>
+  <div class="bleed shot-scroll rise"><div class="shot-frame"><img class="en" src="/img/editor-en.webp" alt="The DeckPilot editor: pages on the left, a phone preview in the middle, button properties on the right" width="2000" height="1200" loading="lazy"><img class="ar" src="/img/editor-ar.webp" alt="محرر DeckPilot: الصفحات، ومعاينة الهاتف في الوسط، وخصائص الزر" width="2000" height="1200" loading="lazy"></div></div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <h2><span class="en">A real editor, not a settings list</span><span class="ar">محرر حقيقي، ليس قائمة إعدادات</span></h2>
-    <p class="sub"><span class="en">Drag buttons, preview phones and tablets in both orientations, test live, undo anything.</span><span class="ar">اسحب الأزرار، عاين الهاتف والتابلت بالوضعين، جرّب مباشرة، وتراجع عن أي شيء.</span></p>
-    <div class="editor-shot"><img src="/img/editor.webp" alt="DeckPilot editor" loading="lazy" width="1800" height="1060"></div>
+<section class="section"><div class="wrap">
+  <div class="head rise"><h2><span class="en">Make it look like yours</span><span class="ar">اجعلها تشبهك</span></h2></div>
+  <div class="look rise"><div id="lookPhone"></div><div class="ctl">
+    <div><span><span class="en">Background</span><span class="ar">الخلفية</span></span><div id="looks"><button type="button" data-bg="midnight" aria-label="midnight" aria-pressed="true" style="background-image:url(/img/bg/midnight.webp)"></button><button type="button" data-bg="aurora" aria-label="aurora" aria-pressed="false" style="background-image:url(/img/bg/aurora.webp)"></button><button type="button" data-bg="neon" aria-label="neon" aria-pressed="false" style="background-image:url(/img/bg/neon.webp)"></button><button type="button" data-bg="ocean" aria-label="ocean" aria-pressed="false" style="background-image:url(/img/bg/ocean.webp)"></button><button type="button" data-bg="forest" aria-label="forest" aria-pressed="false" style="background-image:url(/img/bg/forest.webp)"></button><button type="button" data-bg="ember" aria-label="ember" aria-pressed="false" style="background-image:url(/img/bg/ember.webp)"></button><button type="button" data-bg="sunset" aria-label="sunset" aria-pressed="false" style="background-image:url(/img/bg/sunset.webp)"></button><button type="button" data-bg="mono" aria-label="mono" aria-pressed="false" style="background-image:url(/img/bg/mono.webp)"></button></div></div>
+    <div><span><span class="en">Buttons</span><span class="ar">الأزرار</span></span><div class="seg" id="finish"><button type="button" data-f="glass" aria-pressed="true"><span class="en">Glass</span><span class="ar">زجاجية</span></button><button type="button" data-f="solid" aria-pressed="false"><span class="en">Solid</span><span class="ar">ملوّنة</span></button><button type="button" data-f="clear" aria-pressed="false"><span class="en">Clear</span><span class="ar">شفافة</span></button></div></div>
+    <div><span><span class="en">Corners</span><span class="ar">الزوايا</span></span><input class="rng" id="round" type="range" min="0" max="70" value="26" aria-label="Corner radius"></div>
+  </div></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="head rise"><h2><span class="en">Ready before your coffee is</span><span class="ar">جاهز قبل قهوتك</span></h2></div>
+  <ol class="steps rise">
+    <li><h3><span class="en">Install it on your PC</span><span class="ar">ثبّته على حاسوبك</span></h3><p><span class="en">Windows 10 or 11. It lives next to the clock.</span><span class="ar">Windows 10 أو 11، ويبقى بجانب الساعة.</span></p></li>
+    <li><h3><span class="en">Scan the QR code</span><span class="ar">امسح رمز QR</span></h3><p><span class="en">It opens in the phone’s browser. No app store, no account.</span><span class="ar">يفتح في متصفح الهاتف، بلا متجر ولا حساب.</span></p></li>
+    <li><h3><span class="en">Press a button</span><span class="ar">اضغط زراً</span></h3><p><span class="en">A starter page is already there. Change it as you like.</span><span class="ar">تجد صفحة جاهزة للبدء، وعدّلها كما تحب.</span></p></li>
+  </ol>
+</div></section>
+
+<section class="section"><div class="wrap promise rise">
+  <h2><span class="en">What you press stays between the two of them</span><span class="ar">ما تضغطه يبقى بين جهازيك</span></h2>
+  <p class="sub"><span class="en">The phone talks straight to your PC over your own Wi-Fi, never through our servers. Set a PIN and only the phones you allow can connect.</span><span class="ar">الهاتف يتصل بحاسوبك مباشرة عبر شبكتك، لا عبر خوادمنا. عيّن رمز PIN فلا يتصل إلا من تسمح له.</span></p>
+</div></section>
+
+<section class="section" id="pricing"><div class="wrap">
+  <div class="head rise"><h2><span class="en">Free to use. Pro, once.</span><span class="ar">مجاني للاستخدام، وPro مرة واحدة</span></h2><p class="sub"><span class="en">No subscription. Pay one time and keep it.</span><span class="ar">بلا اشتراك. تدفع مرة ويبقى لك.</span></p></div>
+  <div class="plans rise">
+    <div class="plan"><h3><span class="en">Free</span><span class="ar">المجاني</span></h3><div class="price">$0</div><p><span class="en">For as long as you like</span><span class="ar">للمدة التي تريدها</span></p>
+      <ul class="ticks"><li><span data-i="check" class="tk"></span><div><span class="en">3 pages, 15 buttons on each</span><span class="ar">3 صفحات، في كل منها 15 زراً</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">1 phone connected</span><span class="ar">هاتف واحد متصل</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Programs, shortcuts, media, volume</span><span class="ar">البرامج والاختصارات والوسائط والصوت</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Colours and line icons</span><span class="ar">الألوان والأيقونات الخطية</span></div></li></ul>
+      <a class="btn ghost full" data-dl href="https://github.com/shanks47/deckpilot-download/releases/latest"><span class="en">Download free</span><span class="ar">حمّل مجاناً</span></a></div>
+    <div class="plan pro"><h3>DeckPilot Pro</h3><div class="price" id="price">$6.99</div><p><span class="en">One payment, 3 PCs, updates included</span><span class="ar">دفعة واحدة، 3 حواسيب، والتحديثات ضمنها</span></p>
+      <ul class="ticks"><li><span data-i="check" class="tk"></span><div><span class="en">Unlimited pages and buttons</span><span class="ar">صفحات وأزرار بلا حدود</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Several phones and tablets at once</span><span class="ar">عدة هواتف وأجهزة لوحية معاً</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Touchpad and keyboard from the phone</span><span class="ar">الماوس باد والكيبورد من الهاتف</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Direct OBS Studio control</span><span class="ar">تحكم مباشر في OBS Studio</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Glass buttons and backgrounds</span><span class="ar">أزرار زجاجية وخلفيات</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Real program and website icons</span><span class="ar">أيقونات البرامج والمواقع الأصلية</span></div></li><li><span data-i="check" class="tk"></span><div><span class="en">Conditions, values, events, web requests</span><span class="ar">شروط ومتغيرات وأحداث وطلبات ويب</span></div></li></ul>
+      <a class="btn full" id="buy" href="https://checkout.freemius.com/app/49923/plan/88369/licenses/3/"><span class="en">Get DeckPilot Pro</span><span class="ar">احصل على DeckPilot Pro</span></a>
+      <p class="fine"><span class="en">Your key arrives by email. 14-day refund.</span><span class="ar">يصلك المفتاح بالبريد. استرداد خلال 14 يوماً.</span></p></div>
   </div>
-</section>
+</div></section>
 
-<section class="section" id="pricing">
-  <div class="wrap">
-    <h2><span class="en">Simple pricing</span><span class="ar">سعر بسيط</span></h2>
-    <p class="sub"><span class="en">Start free. Upgrade once, keep it forever.</span><span class="ar">ابدأ مجاناً. ادفع مرة واحدة، ويبقى لك للأبد.</span></p>
-    <div class="plans">
-      <div class="plan">
-        <h3><span class="en">Free</span><span class="ar">مجاني</span></h3>
-        <div class="price">$0</div>
-        <ul>
-          <li><span class="en">3 pages, 15 buttons each</span><span class="ar">3 صفحات، 15 زراً في كل صفحة</span></li>
-          <li><span class="en">1 phone connected</span><span class="ar">هاتف واحد متصل</span></li>
-          <li><span class="en">Apps, shortcuts, media, volume</span><span class="ar">البرامج، الاختصارات، الوسائط، الصوت</span></li>
-          <li><span class="en">Colors and emoji icons</span><span class="ar">الألوان وأيقونات الإيموجي</span></li>
-        </ul>
-        <a class="btn ghost full" href="#download"><span class="en">Download free</span><span class="ar">حمّل مجاناً</span></a>
-      </div>
-      <div class="plan pro">
-        <div class="ribbon"><span class="en">Best value</span><span class="ar">الأفضل</span></div>
-        <h3>Pro</h3>
-        <div class="price"><span id="price">$6.99</span> <small><span class="en">one-time</span><span class="ar">مرة واحدة</span></small></div>
-        <ul>
-          <li><span class="en">Unlimited pages and buttons</span><span class="ar">صفحات وأزرار بلا حدود</span></li>
-          <li><span class="en">Several phones and tablets at once</span><span class="ar">عدة هواتف وتابلت في نفس الوقت</span></li>
-          <li><span class="en">Touchpad & keyboard from the phone</span><span class="ar">الماوس باد والكيبورد من الهاتف</span></li>
-          <li><span class="en">Direct OBS Studio control</span><span class="ar">تحكم مباشر في OBS Studio</span></li>
-          <li><span class="en">Real app & website icons</span><span class="ar">أيقونات البرامج والمواقع الحقيقية</span></li>
-          <li><span class="en">Glass buttons & backgrounds</span><span class="ar">أزرار زجاجية وخلفيات</span></li>
-          <li><span class="en">Logic, variables, web requests, events, plugins</span><span class="ar">الشروط، المتغيرات، طلبات الويب، الأحداث، الإضافات</span></li>
-          <li><span class="en">Use it on 3 PCs, free updates</span><span class="ar">على 3 حواسيب، مع تحديثات مجانية</span></li>
-        </ul>
-        <a class="btn full" id="buy" href="#download"><span class="en">Get DeckPilot Pro</span><span class="ar">اشترِ DeckPilot Pro</span></a>
-        <p class="fine"><span class="en">Secure checkout. Your license key arrives by email instantly. 14-day refund.</span><span class="ar">دفع آمن. يصلك مفتاح الترخيص بالبريد فوراً. استرداد خلال 14 يوماً.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="section" id="faq"><div class="wrap faq"><h2><span class="en">Good questions</span><span class="ar">أسئلة شائعة</span></h2><div><details><summary><span class="en">Do I need to install an app on my phone?</span><span class="ar">هل أحتاج إلى تثبيت تطبيق على الهاتف؟</span><span data-i="plus"></span></summary><p><span class="en">No. Scan the QR code DeckPilot shows on your PC and it opens in the phone’s browser. Add it to the home screen and it runs full screen like an app. Android, iPhone and tablets all work.</span><span class="ar">لا. امسح رمز QR الذي يعرضه DeckPilot على الحاسوب فيفتح في متصفح الهاتف. أضفه إلى الشاشة الرئيسية ليعمل بملء الشاشة كتطبيق. يعمل على أندرويد وآيفون والأجهزة اللوحية.</span></p></details><details><summary><span class="en">Does it work over the internet?</span><span class="ar">هل يعمل عبر الإنترنت؟</span><span data-i="plus"></span></summary><p><span class="en">It works on your own network: the phone and the PC need to be on the same Wi-Fi. Your presses never pass through our servers.</span><span class="ar">يعمل على شبكتك: يجب أن يكون الهاتف والحاسوب على الواي فاي نفسه. ضغطاتك لا تمر أبداً عبر خوادمنا.</span></p></details><details><summary><span class="en">How do I activate Pro?</span><span class="ar">كيف أفعّل Pro؟</span><span data-i="plus"></span></summary><p><span class="en">Your license key arrives by email after you buy. In DeckPilot, click Go Pro, paste the key and everything unlocks.</span><span class="ar">يصلك مفتاح الترخيص بالبريد بعد الشراء. في DeckPilot اضغط «ترقية إلى Pro» والصق المفتاح، فتُفتح كل المزايا.</span></p></details><details><summary><span class="en">Can I move my license to a new PC?</span><span class="ar">هل أستطيع نقل الترخيص إلى حاسوب جديد؟</span><span data-i="plus"></span></summary><p><span class="en">Yes. One key covers 3 PCs. Deactivate it on the old one from Settings, DeckPilot Pro, and the place is free again.</span><span class="ar">نعم. المفتاح الواحد يكفي 3 حواسيب. ألغِ تفعيله على القديم من الإعدادات ثم DeckPilot Pro، فيتحرر مكانه.</span></p></details><details><summary><span class="en">Which version of OBS do I need?</span><span class="ar">ما إصدار OBS المطلوب؟</span><span data-i="plus"></span></summary><p><span class="en">OBS Studio 28 or later. In OBS open Tools, WebSocket Server Settings, turn the server on, and copy its password into DeckPilot.</span><span class="ar">OBS Studio 28 أو أحدث. في OBS افتح Tools ثم WebSocket Server Settings وفعّل الخادم، ثم انسخ كلمة سره إلى DeckPilot.</span></p></details><details><summary><span class="en">Can I get a refund?</span><span class="ar">هل يمكنني استرداد المبلغ؟</span><span data-i="plus"></span></summary><p><span class="en">Yes, within 14 days of buying. Try the free version first to be sure it suits you.</span><span class="ar">نعم، خلال 14 يوماً من الشراء. وجرّب النسخة المجانية أولاً لتتأكد أنها تناسبك.</span></p></details></div></div></section>
 
-<section class="section" id="download">
-  <div class="wrap dl">
-    <img src="/img/icon-256.png" alt="" width="96" height="96">
-    <h2><span class="en">Download DeckPilot</span><span class="ar">حمّل DeckPilot</span></h2>
-    <p class="sub"><span class="en">Free, for Windows 10 and 11. Pro is unlocked inside the app with your key.</span><span class="ar">مجاني لـ Windows 10 و 11. تفعّل Pro من داخل البرنامج بمفتاحك.</span></p>
-    <a class="btn big" id="dlBtn" href="https://github.com/shanks47/deckpilot-download/releases/latest"><span class="en">Download for Windows</span><span class="ar">تحميل لـ Windows</span></a>
-    <p class="fine" id="dlVer"></p>
-    <div class="note">
-      <b><span class="en">"Windows protected your PC"?</span><span class="ar">ظهرت رسالة "Windows protected your PC"؟</span></b>
-      <span class="en">That's normal for new apps. Click <b>More info</b> then <b>Run anyway</b>.</span>
-      <span class="ar">هذا طبيعي مع البرامج الجديدة. اضغط <b>More info</b> ثم <b>Run anyway</b>.</span>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="wrap faq">
-    <h2><span class="en">Questions</span><span class="ar">أسئلة شائعة</span></h2>
-    <details><summary><span class="en">Do I need to install an app on my phone?</span><span class="ar">هل أحتاج تثبيت تطبيق على الهاتف؟</span></summary><p><span class="en">No. Scan the QR code shown by DeckPilot on your PC; it opens in the phone's browser. You can add it to the home screen so it opens full-screen like an app. Works on Android, iPhone and tablets.</span><span class="ar">لا. امسح رمز QR الذي يظهره DeckPilot في الحاسوب، فيفتح في متصفح الهاتف. ويمكنك إضافته للشاشة الرئيسية ليفتح بملء الشاشة كتطبيق. يعمل على أندرويد وآيفون والتابلت.</span></p></details>
-    <details><summary><span class="en">Does it work over the internet?</span><span class="ar">هل يعمل عبر الإنترنت؟</span></summary><p><span class="en">It works on your local network: the phone and the PC must be on the same Wi-Fi. Nothing goes through our servers.</span><span class="ar">يعمل على شبكتك المحلية: الهاتف والحاسوب على نفس الواي فاي. لا يمر أي شيء عبر خوادمنا.</span></p></details>
-    <details><summary><span class="en">How do I activate Pro?</span><span class="ar">كيف أفعّل Pro؟</span></summary><p><span class="en">After buying, your license key arrives by email. In DeckPilot click ⭐ at the top, paste the key, and Pro unlocks right away.</span><span class="ar">بعد الشراء يصلك مفتاح الترخيص بالبريد. في DeckPilot اضغط ⭐ في الأعلى والصق المفتاح، فيتفعّل Pro فوراً.</span></p></details>
-    <details><summary><span class="en">Can I move my license to a new PC?</span><span class="ar">هل أستطيع نقل الترخيص لحاسوب جديد؟</span></summary><p><span class="en">Yes. One key works on up to 3 PCs. Deactivate it on the old one from the same ⭐ window to free a spot.</span><span class="ar">نعم. المفتاح الواحد يعمل على 3 حواسيب. ألغِ تفعيله من نافذة ⭐ في الحاسوب القديم ليتحرر مكانه.</span></p></details>
-    <details><summary><span class="en">What OBS version do I need?</span><span class="ar">ما إصدار OBS المطلوب؟</span></summary><p><span class="en">OBS Studio 28 or newer. Turn on Tools → WebSocket Server Settings → Enable WebSocket server, then paste its password in DeckPilot.</span><span class="ar">OBS Studio 28 أو أحدث. فعّل Tools ← WebSocket Server Settings ← Enable WebSocket server، ثم الصق كلمة سره في DeckPilot.</span></p></details>
-    <details><summary><span class="en">Can I get a refund?</span><span class="ar">هل يمكنني استرداد المبلغ؟</span></summary><p><span class="en">Yes, within 14 days of purchase, no questions asked. Try the free version first to be sure it fits you.</span><span class="ar">نعم، خلال 14 يوماً من الشراء بدون أسئلة. وجرّب النسخة المجانية أولاً لتتأكد أنها تناسبك.</span></p></details>
-  </div>
-</section>
-
+<section class="final" id="download"><div class="wrap">
+  <img src="/img/icon-256.png" alt="" width="104" height="104">
+  <h2><span class="en">Your phone is already in your hand</span><span class="ar">هاتفك في يدك أصلاً</span></h2>
+  <p class="sub"><span class="en">Give it something better to do.</span><span class="ar">أعطه عملاً أفضل.</span></p>
+  <div class="cta"><a class="btn" data-dl href="https://github.com/shanks47/deckpilot-download/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21v-8.4h-9.6v7.1ZM11.4 4.3v7.2H21V3l-9.6 1.3Z"/></svg><span class="en">Download for Windows</span><span class="ar">تحميل لـ Windows</span></a></div>
+  <p class="small-print" id="dlVer"><span class="en">Windows 10 and 11</span><span class="ar">Windows 10 و 11</span></p>
+  <p class="note"><span class="en"><b>Windows may show “Windows protected your PC”</b> because the installer is not signed yet. Click More info, then Run anyway.</span><span class="ar"><b>قد تظهر رسالة “Windows protected your PC”</b> لأن ملف التثبيت غير موقّع بعد. اضغط More info ثم Run anyway.</span></p>
+</div></section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div class="brand"><img src="/img/icon-192.png" alt="" width="28" height="28"><span>DeckPilot</span></div>
-    <nav>
-      <a href="/terms.html"><span class="en">Terms & refunds</span><span class="ar">الشروط والاسترداد</span></a>
-      <a href="/privacy.html"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a>
-      <a href="https://github.com/shanks47/deckpilot-download/issues"><span class="en">Support</span><span class="ar">الدعم</span></a>
-    </nav>
-    <small>© <span id="yr">2026</span> DeckPilot</small>
-  </div>
-</footer>
-
-<script src="/site.js"></script>
-</body>
-</html>
+<footer class="foot"><div class="wrap foot-in">
+  <a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="28" height="28"><span>DeckPilot</span></a><small>© <span id="yr">2026</span></small>
+  <nav aria-label="Footer"><a href="/terms.html"><span class="en">Terms and refunds</span><span class="ar">الشروط والاسترداد</span></a><a href="/privacy.html"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a><a href="https://github.com/shanks47/deckpilot-download/issues"><span class="en">Support</span><span class="ar">الدعم</span></a></nav>
+</div></footer>
+<script src="/icons.js?v=160"></script><script src="/deck.js?v=160"></script><script src="/site.js?v=160"></script>
+</body></html>
